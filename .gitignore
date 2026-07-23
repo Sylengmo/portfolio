@@ -1,0 +1,20 @@
+﻿# dependencies
+node_modules/
+.pnpm*
+
+# build output
+dist/
+
+# dev
+.vite*
+*.log
+*.err
+
+# OS
+.DS_Store
+Thumbs.db
+
+# temp
+start.bat
+serve.*
+server*
