@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { useI18n } from "../i18n/I18nContext"
 import "./Gallery.css"
-import galleryImg from "../assets/gallery1.webp"
+import bgImage from "../assets/gallery1.webp"
 
 const works = [
-  { title: "", subtitle: "", gradient: "linear-gradient(135deg, #1a1028 0%, #0f0a1a 40%, #2a1a3a 100%)", image: galleryImg },
+  { title: "", subtitle: "", gradient: "linear-gradient(135deg, #1a1028 0%, #0f0a1a 40%, #2a1a3a 100%)" },
   { title: "", subtitle: "", gradient: "linear-gradient(135deg, #0c0c22 0%, #1a1028 40%, #0a0a30 100%)" },
   { title: "", subtitle: "", gradient: "linear-gradient(135deg, #1a1520 0%, #0f0a20 40%, #2a1525 100%)" },
   { title: "", subtitle: "", gradient: "linear-gradient(135deg, #0f0a1a 0%, #1a1528 40%, #0a0a2e 100%)" },
@@ -16,7 +16,7 @@ export default function Gallery() {
 
   return (
     <section id="gallery" className="section gallery">
-      <div className="gallery__bg" />
+      <div className="gallery__bg" style={{ backgroundImage: "url(" + bgImage + ")" }} />
       <div className="section__overlay" />
       <div className="section__content container">
         <div className="reveal section-label">{t("gallery_label")}</div>
