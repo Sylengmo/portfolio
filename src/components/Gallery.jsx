@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { useI18n } from "../i18n/I18nContext"
 import "./Gallery.css"
+import galleryImg from "../assets/gallery1.webp"
 
 const works = [
-  { title: "", subtitle: "", gradient: "linear-gradient(135deg, #1a1028 0%, #0f0a1a 40%, #2a1a3a 100%)" },
+  { title: "", subtitle: "", gradient: "linear-gradient(135deg, #1a1028 0%, #0f0a1a 40%, #2a1a3a 100%)", image: galleryImg },
   { title: "", subtitle: "", gradient: "linear-gradient(135deg, #0c0c22 0%, #1a1028 40%, #0a0a30 100%)" },
   { title: "", subtitle: "", gradient: "linear-gradient(135deg, #1a1520 0%, #0f0a20 40%, #2a1525 100%)" },
   { title: "", subtitle: "", gradient: "linear-gradient(135deg, #0f0a1a 0%, #1a1528 40%, #0a0a2e 100%)" },
@@ -38,9 +39,12 @@ export default function Gallery() {
               >
                 <div
                   className="gallery__card-img"
-                  style={{ background: work.gradient }}
+                  style={{
+                    backgroundImage: work.image ? "url(" + work.image + ")" : work.gradient,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center"
+                  }}
                 >
-                  {work.image && <img src={work.image} alt={work.title} />}
                   <div className="gallery__card-placeholder">
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
                       <rect x="3" y="3" width="18" height="18" rx="2" />
