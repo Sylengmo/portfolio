@@ -1,40 +1,42 @@
-﻿import { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
+import { I18nProvider } from "./i18n/I18nContext"
 import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
 import About from "./components/About"
+import Gallery from "./components/Gallery"
 import Projects from "./components/Projects"
 import Skills from "./components/Skills"
 import Contact from "./components/Contact"
 import "./styles/global.css"
 
-export default function App() {
-  const [progress, setProgress] = useState(0)
+function AppContent() {
+  var [progress, setProgress] = useState(0)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+  useEffect(function() {
+    var handleScroll = function() {
+      var scrollTop = window.scrollY
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight
       setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0)
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
+    return function() { window.removeEventListener("scroll", handleScroll) }
   }, [])
 
-  useEffect(() => {
-    const glow = document.querySelector(".mouse-glow")
+  useEffect(function() {
+    var glow = document.querySelector(".mouse-glow")
     if (!glow) return
-    const handleMove = (e) => {
+    var handleMove = function(e) {
       glow.style.left = e.clientX + "px"
       glow.style.top = e.clientY + "px"
     }
     window.addEventListener("mousemove", handleMove, { passive: true })
-    return () => window.removeEventListener("mousemove", handleMove)
+    return function() { window.removeEventListener("mousemove", handleMove) }
   }, [])
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+  useEffect(function() {
+    var observer = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible")
           }
@@ -42,9 +44,9 @@ export default function App() {
       },
       { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
     )
-    const revealEls = document.querySelectorAll(".reveal")
-    revealEls.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    var revealEls = document.querySelectorAll(".reveal")
+    revealEls.forEach(function(el) { observer.observe(el) })
+    return function() { observer.disconnect() }
   }, [])
 
   return (
@@ -57,10 +59,19 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Gallery />
         <Projects />
         <Skills />
         <Contact />
       </main>
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <I18nProvider>
+      <AppContent />
+    </I18nProvider>
   )
 }

@@ -1,27 +1,29 @@
-﻿import "./About.css"
-import bgImage from "../assets/bg2.jpeg"
+import { useI18n } from "../i18n/I18nContext"
+import "./About.css"
+import bgImage from "../assets/bg2.webp"
 
 const stats = [
-  { value: "2", label: "国家级项目", suffix: "+" },
-  { value: "4", label: "省级奖项", suffix: "+" },
-  { value: "15", label: "专业排名", suffix: "%" },
-  { value: "2", label: "参赛经验", suffix: "年" },
+  { key: "stat_national", value: "2", suffix: "+" },
+  { key: "stat_provincial", value: "4", suffix: "+" },
+  { key: "stat_ranking", value: "15", suffix: "%" },
+  { key: "stat_experience", value: "2", suffix: "" },
 ]
 
 export default function About() {
+  var { t } = useI18n();
+
   return (
     <section id="about" className="section about">
-      <div className="section__bg about__bg" style={{ backgroundImage: `url(${bgImage})` }} />
+      <div className="section__bg about__bg" style={{ backgroundImage: "url(" + bgImage + ")" }} />
       <div className="section__overlay" />
       <div className="section__content about__content container">
         <div className="about__grid">
           <div className="about__left">
-            <div className="reveal section-label">关于我</div>
+            <div className="reveal section-label">{t("about_label")}</div>
             <h2 className="reveal reveal-delay-1 section-title about__title">
-              AI 安全 &times; 深度学习<br />
-              交叉领域探索者
+              {t("about_title_line1")}<br />
+              {t("about_title_line2")}
             </h2>
-
             <div className="reveal reveal-delay-2 about__avatar-wrapper">
               <div className="about__avatar">
                 <svg viewBox="0 0 120 120" fill="none" className="about__avatar-svg">
@@ -38,7 +40,6 @@ export default function About() {
                 </svg>
               </div>
             </div>
-
             <div className="reveal reveal-delay-3 about__contact">
               <div className="about__contact-item">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
@@ -50,7 +51,7 @@ export default function About() {
               </div>
               <div className="about__contact-item">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>北京 · 海淀</span>
+                <span>&#x5317;&#x4EAC; · &#x6D77;&#x6DC0;</span>
               </div>
               <div className="about__contact-item">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
@@ -58,39 +59,31 @@ export default function About() {
               </div>
             </div>
           </div>
-
           <div className="about__right">
             <div className="reveal about__intro">
-              <p>
-                北京信息科技大学信息安全专业本科生，GPA 3.3/4.0，专业排名前 15%。
-                作为一名对技术与设计充满热情的开发者，我专注于 <span className="about__highlight">AI 深度学习</span>、
-                <span className="about__highlight">渗透测试</span> 与 <span className="about__highlight">视觉设计</span> 三个领域的交叉实践。
-              </p>
+              <p>{t("about_intro1")}</p>
             </div>
             <div className="reveal reveal-delay-1 about__intro">
-              <p>
-                曾参与国家级大学生创新项目「晟算凌空——基于存算分离架构的一体化算力中心建设方案」与省级项目「青环——基于SRCR系统的新型AI营养师」，
-                负责核心开发与系统测试。具备 Java、Python、C++ 等多语言开发能力，熟悉软件测试流程与 AI Agent 开发。
-              </p>
+              <p>{t("about_intro2")}</p>
             </div>
-
             <div className="reveal reveal-delay-2 about__education">
               <div className="about__edu-dot" />
               <div className="about__edu-info">
-                <span className="about__edu-school">北京信息科技大学</span>
-                <span className="about__edu-major">信息安全 · 本科 · 2024 - 至今</span>
+                <span className="about__edu-school">{t("about_edu_school")}</span>
+                <span className="about__edu-major">{t("about_edu_major")}</span>
               </div>
             </div>
-
             <div className="reveal reveal-delay-3 about__stats">
-              {stats.map((stat) => (
-                <div key={stat.label} className="about__stat">
-                  <span className="about__stat-value">
-                    {stat.value}<span className="about__stat-suffix">{stat.suffix}</span>
-                  </span>
-                  <span className="about__stat-label">{stat.label}</span>
-                </div>
-              ))}
+              {stats.map(function(stat) {
+                return (
+                  <div key={stat.key} className="about__stat">
+                    <span className="about__stat-value">
+                      {stat.value}<span className="about__stat-suffix">{stat.suffix}</span>
+                    </span>
+                    <span className="about__stat-label">{t(stat.key)}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

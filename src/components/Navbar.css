@@ -42,3 +42,13 @@
 .navbar__cta-arrow { transition: transform 0.3s; }
 .navbar__cta:hover .navbar__cta-arrow { transform: translateX(4px); }
 @media (max-width: 768px) { .navbar__links { display: none } }
+
+.navbar__right { display: flex; align-items: center; gap: 16px; }
+.navbar__lang {
+  font-size: 12px; font-weight: 600; letter-spacing: 1px;
+  color: var(--text-muted); padding: 6px 12px; border: 1px solid var(--border);
+  border-radius: 4px; font-family: var(--font-mono);
+  transition: all 0.3s; background: transparent; cursor: pointer;
+}
+.navbar__lang:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+@media (max-width: 768px) { .navbar__right { gap: 8px } }
